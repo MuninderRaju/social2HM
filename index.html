@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Paper-2 Social Mock Test - Part 2 (Hindi)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #e1f5fe; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #0288d1, #03a9f4); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #b3e5fc; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #81d4fa; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #0288d1; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item { margin-bottom: 10px; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .option-item label:hover { background: #e1f5fe; border-color: #0288d1; }
+        #submit-btn { width: 100%; padding: 15px; background: #0288d1; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #0288d1; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 20px; text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET पेपर-2: सामाजिक अध्ययन</h1>
+        <p>भाग 2: स्थलमंडल - जलमंडल - वायुमंडल | पृथ्वी के क्षेत्र</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #01579b; font-size: 1.2rem;">शेष समय: 30:00</div>
+        <div id="q-counter">प्रश्न संख्या: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">परिणाम जमा करें / Submit Results</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #0288d1;">भूगोल भाग 2 पूरा हुआ!</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">पुनः प्रयास करें / Restart Quiz</button>
+    </div>
+
+    <div class="footer">
+        <p><strong>तैयारकर्ता: ए. मुनिंदर राजू</strong></p>
+        <p>GHM चिंचोली बी, जिला निर्मल</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "पृथ्वी पर कुल जल का कितना प्रतिशत महासागरों में है?", options: ["71%", "97%", "3%", "2.5%"], correct: 1 },
+        { q: "वायुमंडल में सबसे प्रचुर मात्रा में पाई जाने वाली गैस कौन सी है?", options: ["ऑक्सीजन", "नाइट्रोजन", "कार्बन डाइऑक्साइड", "आर्गन"], correct: 1 },
+        { q: "भूकंप की तीव्रता मापने के लिए किस उपकरण का उपयोग किया जाता है?", options: ["बैरोमीटर", "सीस्मोग्राफ (Seismograph)", "हाइग्रोमीटर", "एनीमोमीटर"], correct: 1 },
+        { q: "वायुमंडल की किस परत में ओजोन परत पाई जाती है?", options: ["क्षोभमंडल (Troposphere)", "समतापमंडल (Stratosphere)", "मध्यमंडल", "बाह्यमंडल"], correct: 1 },
+        { q: "समुद्री धाराओं के बनने का मुख्य कारण क्या है?", options: ["पवनें (Winds)", "समुद्री जल का घनत्व", "पृथ्वी का घूर्णन", "उपरोक्त सभी"], correct: 3 },
+        { q: "विश्व का सबसे गहरा स्थान 'मारियाना ट्रेंच' किस महासागर में स्थित है?", options: ["अटलांटिक", "प्रशांत (Pacific)", "हिंद", "आर्कटिक"], correct: 1 },
+        { q: "पृथ्वी की सतह से ऊपर जाने पर तापमान पर क्या प्रभाव पड़ता है?", options: ["बढ़ता है", "घटता है", "नहीं बदलता", "पहले बढ़ता है फिर घटता है"], correct: 1 },
+        { q: "जलवायु के तत्वों में से कौन सा कम समय में बदलता रहता है?", options: ["जलवायु (Climate)", "मौसम (Weather)", "ऋतुएँ", "दबाव"], correct: 1 },
+        { q: "पृथ्वी के भीतर से निकलने वाले गर्म तरल पदार्थ को सतह पर क्या कहते हैं?", options: ["मैग्मा", "लावा (Lava)", "चट्टानें", "गंधक"], correct: 1 },
+        { q: "सर्वाधिक वर्षा वाला स्थान 'मासिनराम' किस राज्य में स्थित है?", options: ["असम", "मेघालय", "सिक्किम", "मणिपुर"], correct: 1 },
+        { q: "निम्नलिखित में से कौन सी 'आग्नेय चट्टान' (Igneous Rock) है?", options: ["ग्रेनाइट", "चूना पत्थर", "संगमरमर", "कोयला"], correct: 0 },
+        { q: "वायुमंडलीय दबाव को मापने के लिए प्रयुक्त उपकरण कौन सा है?", options: ["थर्मामीटर", "बैरोमीटर", "रेन गेज", "लैक्टोमीटर"], correct: 1 },
+        { q: "वायुमंडल में नाइट्रोजन का प्रतिशत कितना है?", options: ["21%", "78%", "0.03%", "0.93%"], correct: 1 },
+        { q: "तेजी से चलने वाली हवाओं को क्या कहते हैं?", options: ["तूफान", "पवन (Wind)", "दबाव", "नमी"], correct: 1 },
+        { q: "समुद्री जल की औसत लवणता (Salinity) कितनी होती है?", options: ["35 ppt", "50 ppt", "20 ppt", "100 ppt"], correct: 0 },
+        { q: "महाद्वीपीय विस्थापन सिद्धांत (Continental Drift Theory) किसने प्रतिपादित किया था?", options: ["अल्फ्रेड वेगेनर", "मॉर्गन", "हेस", "डार्विन"], correct: 0 },
+        { q: "सभी प्रकार के मौसम परिवर्तन (वर्षा, बिजली) किस परत में होते हैं?", options: ["क्षोभमंडल (Troposphere)", "समतापमंडल", "आयनमंडल", "बाह्यमंडल"], correct: 0 },
+        { q: "विश्व जल दिवस (World Water Day) कब मनाया जाता है?", options: ["22 अप्रैल", "22 मार्च", "5 जून", "16 सितंबर"], correct: 1 },
+        { q: "चट्टानों के छोटे-छोटे टुकड़ों में टूटने की प्रक्रिया को क्या कहते हैं?", options: ["अपक्षय (Weathering)", "अपरदन", "निक्षेपण", "परिवहन"], correct: 0 },
+        { q: "गर्म और ठंडी हवाओं के मिलने से होने वाली वर्षा कौन सी है?", options: ["संवहनीय वर्षा", "चक्रवाती वर्षा (Cyclonic Rain)", "पर्वतीय वर्षा", "कोई नहीं"], correct: 1 },
+        { q: "पृथ्वी पर सबसे बड़ा महासागर कौन सा है?", options: ["अटलांटिक", "प्रशांत (Pacific)", "हिंद", "आर्कटिक"], correct: 1 },
+        { q: "ओजोन परत को नुकसान पहुँचाने वाली गैसें कौन सी हैं?", options: ["CFCs (क्लोरोफ्लोरो कार्बन)", "ऑक्सीजन", "नाइट्रोजन", "हाइड्रोजन"], correct: 0 },
+        { q: "पृथ्वी की सतह से 80-400 किमी के बीच की परत कौन सी है?", options: ["क्षोभमंडल", "मध्यमंडल", "तापमंडल (Thermosphere)", "समतापमंडल"], correct: 2 },
+        { q: "वर्तमान समय में समुद्र के जल स्तर में वृद्धि का मुख्य कारण क्या है?", options: ["ग्लोबल वार्मिंग", "बारिश", "तूफान", "ज्वालामुखी"], correct: 0 },
+        { q: "स्थलमंडल (Lithosphere) से क्या तात्पर्य है?", options: ["वायु की परत", "जल की परत", "पृथ्वी की बाहरी चट्टानी परत", "जीवमंडल"], correct: 2 },
+        { q: "हवा में मौजूद नमी की मात्रा को क्या कहते हैं?", options: ["दबाव", "आर्द्रता (Humidity)", "तापमान", "वर्षा"], correct: 1 },
+        { q: "व्यापारिक पवनें (Trade Winds) किस प्रकार की पवनों के अंतर्गत आती हैं?", options: ["स्थानीय पवनें", "ग्रहीय पवनें (Planetary Winds)", "मानसूनी पवनें", "कोई नहीं"], correct: 1 },
+        { q: "हवा की गति मापने का यंत्र कौन सा है?", options: ["बैरोमीटर", "एनीमोमीटर", "हाइग्रोमीटर", "सीस्मोग्राफ"], correct: 1 },
+        { q: "विश्व का सबसे ऊँचा जलप्रपात कौन सा है?", options: ["नियाग्रा", "जोग", "एंजिल जलप्रपात (Angel Falls)", "विक्टोरिया"], correct: 2 },
+        { q: "समुद्र के किनारों पर लहरें क्यों बनती हैं?", options: ["पानी की गति", "हवा का घर्षण (Wind friction)", "मछलियाँ", "ग्रहण"], correct: 1 }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${index + 1}. ${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>प्रश्न ${index + 1}:</strong> ${q.q}</p>
+                <p>आपका उत्तर: ${userAns === -1 ? 'चयन नहीं किया' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">सही उत्तर: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `आपने 30 में से ${score} अंक प्राप्त किए।`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
